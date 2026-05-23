@@ -1,0 +1,73 @@
+
+############################################################
+KittenTTS Latency Benchmark
+Run at: 2026-05-23 13:14:30
+Models: ['nano-int8', 'mini']
+Runs per test: 3
+TTFA target: <150ms INSTANT | 150-300ms ACCEPTABLE | >300ms NOTICEABLE
+
+============================================================
+Model: nano-int8  (KittenML/kitten-tts-nano-0.8-int8)
+============================================================
+  Loading model... 1390ms  Warming up... 301ms
+
+  --- Strategy: single-call streaming ---
+
+  [short] "Open the file."
+    run 1: TTFA=370ms [NOTICEABLE]  RTF=1.238  audio=2.02s
+    run 2: TTFA=360ms [NOTICEABLE]  RTF=1.264  audio=2.02s
+    run 3: TTFA=724ms [NOTICEABLE]  RTF=1.413  audio=2.02s
+    avg  TTFA=485ms [NOTICEABLE]  RTF=1.305 (SLOWER than real-time)
+
+  [medium] "Hello, this is a test of the text to speech system on y..."
+    run 1: TTFA=804ms [NOTICEABLE]  RTF=1.182  audio=4.99s
+    run 2: TTFA=799ms [NOTICEABLE]  RTF=1.182  audio=4.99s
+    run 3: TTFA=849ms [NOTICEABLE]  RTF=1.192  audio=4.99s
+    avg  TTFA=817ms [NOTICEABLE]  RTF=1.185 (SLOWER than real-time)
+
+  [long] "One day, a little girl named Lily found a needle in her..."
+    run 1: TTFA=897ms [NOTICEABLE]  RTF=1.068  audio=14.90s
+    run 2: TTFA=925ms [NOTICEABLE]  RTF=1.071  audio=14.90s
+    run 3: TTFA=999ms [NOTICEABLE]  RTF=1.077  audio=14.90s
+    avg  TTFA=940ms [NOTICEABLE]  RTF=1.072 (SLOWER than real-time)
+
+  --- Strategy: pipelined (6 sentences) ---
+  Text: "The meeting has been rescheduled to Thursday at 2 PM in..."
+    run 1: TTFA=1077ms [NOTICEABLE]  RTF=1.035  audio=33.55s
+    run 2: TTFA=1099ms [NOTICEABLE]  RTF=1.038  audio=33.55s
+    run 3: TTFA=1089ms [NOTICEABLE]  RTF=1.036  audio=33.55s
+    avg  TTFA=1088ms [NOTICEABLE]  RTF=1.036 (SLOWER than real-time)
+
+============================================================
+Model: mini  (KittenML/kitten-tts-mini-0.8)
+============================================================
+  Loading model... 1523ms  Warming up... 486ms
+
+  --- Strategy: single-call streaming ---
+
+  [short] "Open the file."
+    run 1: TTFA=618ms [NOTICEABLE]  RTF=1.401  audio=1.82s
+    run 2: TTFA=633ms [NOTICEABLE]  RTF=1.410  audio=1.82s
+    run 3: TTFA=663ms [NOTICEABLE]  RTF=1.424  audio=1.82s
+    avg  TTFA=638ms [NOTICEABLE]  RTF=1.412 (SLOWER than real-time)
+
+  [medium] "Hello, this is a test of the text to speech system on y..."
+    run 1: TTFA=1572ms [NOTICEABLE]  RTF=1.338  audio=4.97s
+    run 2: TTFA=1577ms [NOTICEABLE]  RTF=1.340  audio=4.97s
+    run 3: TTFA=1559ms [NOTICEABLE]  RTF=1.336  audio=4.97s
+    avg  TTFA=1569ms [NOTICEABLE]  RTF=1.338 (SLOWER than real-time)
+
+  [long] "One day, a little girl named Lily found a needle in her..."
+    run 1: TTFA=1863ms [NOTICEABLE]  RTF=1.133  audio=14.80s
+    run 2: TTFA=1808ms [NOTICEABLE]  RTF=1.130  audio=14.80s
+    run 3: TTFA=1867ms [NOTICEABLE]  RTF=1.134  audio=14.80s
+    avg  TTFA=1846ms [NOTICEABLE]  RTF=1.132 (SLOWER than real-time)
+
+  --- Strategy: pipelined (6 sentences) ---
+  Text: "The meeting has been rescheduled to Thursday at 2 PM in..."
+    run 1: TTFA=1991ms [NOTICEABLE]  RTF=1.072  audio=29.12s
+    run 2: TTFA=1964ms [NOTICEABLE]  RTF=1.071  audio=29.12s
+    run 3: TTFA=2007ms [NOTICEABLE]  RTF=1.073  audio=29.12s
+    avg  TTFA=1987ms [NOTICEABLE]  RTF=1.072 (SLOWER than real-time)
+
+Done.
